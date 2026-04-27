@@ -1,6 +1,6 @@
 // tarefas.js - Sistema de Lista de Tarefas
 let tarefas = [];
-let titulo = "GERENCIADOR DE TAREFAS"; // <- linha do conflito
+let titulo = "LISTA DE TAREFAS V2";
 function adicionarTarefa(descricao) {
 tarefas.push({ descricao: descricao, concluida: false });
 console.log("Tarefa adicionada: " + descricao);
@@ -27,3 +27,16 @@ function removerTarefa(indice) {
     // Teste
     adicionarTarefa("Tarefa B");
     removerTarefa(1); listarTarefas();
+
+// Membro 3 - atualiza o titulo e adiciona concluirTarefa()
+// ALTERE a linha do titulo para:
+function concluirTarefa(indice) {
+if (indice < 1 || indice > tarefas.length) {
+console.log("Indice invalido."); return;
+}
+tarefas[indice - 1].concluida = true;
+console.log("Concluida: " + tarefas[indice-1].descricao);
+}
+// Teste
+adicionarTarefa("Tarefa C");
+concluirTarefa(1); listarTarefas();
